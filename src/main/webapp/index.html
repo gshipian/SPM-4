@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SPM-4 基础工程测试</title>
+</head>
+
+<body>
+
+    <h1>SPM-4 课程学习网站</h1>
+
+    <p>前端页面加载成功</p>
+
+    <button id="test">
+        测试后端连接
+    </button>
+
+    <pre id="result"></pre>
+
+    <script>
+        const button = document.getElementById("test");
+        const result = document.getElementById("result");
+
+        button.onclick = async function () {
+
+            try {
+                const response = await fetch(
+                    "./api/v1/health"
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "HTTP " + response.status
+                    );
+                }
+
+                const data = await response.json();
+
+                result.textContent =
+                    JSON.stringify(data, null, 4);
+
+            } catch (error) {
+
+                result.textContent =
+                    "连接失败：" + error.message;
+
+            }
+        };
+    </script>
+
+</body>
+
+</html>
