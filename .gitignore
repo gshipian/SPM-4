@@ -1,0 +1,50 @@
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# Java
+*.class
+*.war
+
+# 日志
+*.log
+logs/
+
+# 本地配置
+.env
+.env.*
+!.env.example
+
+db.properties
+application-local.properties
+
+# Tomcat
+catalina.base/
+work/
+temp/
+
+# 上传文件
+uploads/
+storage/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+~$*
