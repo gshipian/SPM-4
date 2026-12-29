@@ -1,3 +1,78 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用户管理开发</title>
-<link rel="stylesheet" href="../../css/core.css"><link rel="stylesheet" href="./style.css">
-<main id="account"><h1>用户管理开发</h1><p>尚未交付</p></main><script type="module" src="./app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用户管理 · SPM-4</title>
+<link rel="stylesheet" href="../../css/core.css">
+<link rel="stylesheet" href="./style.css">
+<main id="account">
+  <h1>用户管理</h1>
+  <p id="notice" role="status" aria-live="polite"></p>
+
+  <section id="guest">
+    <h2>登录</h2>
+    <form id="login-form" novalidate>
+      <label for="login-username">用户名</label>
+      <input id="login-username" name="username" autocomplete="username" required>
+      <label for="login-password">密码</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" id="login-submit">登录</button>
+    </form>
+
+    <h2>注册（仅学生）</h2>
+    <form id="register-form" novalidate>
+      <label for="reg-username">用户名（4–32 位小写字母、数字或下划线）</label>
+      <input id="reg-username" name="username" autocomplete="username" required>
+      <label for="reg-display">昵称（1–60 字）</label>
+      <input id="reg-display" name="displayName" autocomplete="nickname" required>
+      <label for="reg-password">密码（8–64 位）</label>
+      <input id="reg-password" name="password" type="password" autocomplete="new-password" required>
+      <button type="submit" id="register-submit">注册</button>
+    </form>
+  </section>
+
+  <section id="member" hidden>
+    <p class="who">当前身份：<strong id="me-name"></strong>（<span id="me-role"></span>）</p>
+
+    <h2>修改资料</h2>
+    <form id="profile-form" novalidate>
+      <label for="profile-display">昵称</label>
+      <input id="profile-display" name="displayName" required>
+      <button type="submit" id="profile-submit">保存</button>
+    </form>
+
+    <h2>修改密码</h2>
+    <form id="password-form" novalidate>
+      <label for="pwd-old">当前密码</label>
+      <input id="pwd-old" name="password" type="password" autocomplete="current-password" required>
+      <label for="pwd-new">新密码（8–64 位）</label>
+      <input id="pwd-new" name="newPassword" type="password" autocomplete="new-password" required>
+      <button type="submit" id="password-submit">修改密码</button>
+    </form>
+
+    <h2>退出与注销</h2>
+    <button type="button" id="logout">退出登录</button>
+    <label for="close-password">注销需再次输入密码</label>
+    <input id="close-password" type="password" autocomplete="current-password">
+    <button type="button" id="close-account" class="danger">注销账号（不可恢复）</button>
+  </section>
+
+  <section id="teacher" hidden>
+    <h2>学生状态</h2>
+    <p id="students-status" role="status" aria-live="polite"></p>
+    <table>
+      <caption>本课全部学生（每页 10 条）</caption>
+      <thead>
+      <tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">状态</th><th scope="col">操作</th></tr>
+      </thead>
+      <tbody id="students-body"></tbody>
+    </table>
+    <p class="pager">
+      <button type="button" id="prev-page">上一页</button>
+      <span id="page-info"></span>
+      <button type="button" id="next-page">下一页</button>
+    </p>
+  </section>
+</main>
+<script type="module" src="./app.js"></script>
+</html>
