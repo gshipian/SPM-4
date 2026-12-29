@@ -1,0 +1,11 @@
+INSERT INTO accounts(id,username,displayName,passwordHash,role,state) VALUES (1,'teacher','teacher','aebddd8a4af507083b3a3ad84805d7ea:4fc726c898d740cd68f0ad292999109c5443e678b2ea27a25daedbd161b92376','TEACHER','ACTIVE');
+INSERT INTO accounts(id,username,displayName,passwordHash,role,state) VALUES (2,'alice','alice','ba50470eab47bc61cd29276027d85991:7de8127db1e62cf80851d9578e680bb218d86c54d90420987a190ddbfe4e6f50','STUDENT','ACTIVE');
+INSERT INTO accounts(id,username,displayName,passwordHash,role,state) VALUES (3,'bob','bob','9438916a0d057d91fb408aa528e589b6:1a9b50d8d79b875db633ae47eea432e678e155e1a1ccd03ea23e6bc8d3fe7b13','STUDENT','ACTIVE');
+INSERT INTO accounts(id,username,displayName,passwordHash,role,state) VALUES (4,'locked','locked','757038e0b04372fce50cc0ca81d59a02:37df2455c7f5f823021beeff033c661f06f8e3b5a3ae80d8a1d9ea74cf60d410','STUDENT','DISABLED');
+INSERT INTO courses(id,title,teacherId) VALUES (1,'软件项目管理',1);
+INSERT INTO activities(id,courseId,teacherId,kind,title,description,dueAt,state) VALUES (1,1,1,'HOMEWORK','进度作业','说明关键路径',UTC_TIMESTAMP()+INTERVAL 30 DAY,'OPEN'),(2,1,1,'QUIZ','小测','单选',UTC_TIMESTAMP()+INTERVAL 30 DAY,'OPEN');
+INSERT INTO questions(id,activityId,prompt,optionsJson,correctIndex) VALUES (1,2,'本项目每轮几个工作日？','["10","12"]',1);
+INSERT INTO posts(id,courseId,authorId,category,title,body,state) VALUES (1,1,2,'进度','关键路径','如何识别关键任务？','ACTIVE');
+INSERT INTO comments(postId,authorId,body,state) VALUES (1,3,'可检查总时差','ACTIVE');
+INSERT INTO messages(courseId,senderId,receiverId,body) VALUES (1,2,3,'明天讨论');
+INSERT INTO notices(courseId,authorId,title,body,pinned,state) VALUES (1,1,'开课','欢迎学习',1,'ACTIVE');
