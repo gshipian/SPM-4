@@ -1,1 +1,33 @@
-#resource {margin-top:1rem}
+#resource { margin-top: 1rem; font-size: 16px; }
+#resource [hidden] { display: none !important; }
+#resource .res-block { border-top: 1px solid #d7e0ea; padding: 1rem 0; }
+#resource h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
+#resource .res-hint { color: #51657a; margin: .3rem 0; }
+#resource .res-notice { margin: .5rem 0; padding: .5rem .75rem; border-radius: 6px; background: #e6f2ee; color: #14594d; }
+#resource .res-notice.res-error { background: #fdecec; color: #a12626; }
+#resource .res-form { display: grid; gap: .6rem; max-width: 560px; }
+#resource .res-form.res-inline { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); max-width: none; align-items: end; }
+#resource .res-field { display: grid; gap: .25rem; }
+#resource .res-field label { font-weight: 600; }
+#resource .res-field input[type="text"],
+#resource .res-field input:not([type]) { font: inherit; padding: .4rem .5rem; border: 1px solid #9fb2c4; border-radius: 6px; width: 100%; }
+#resource .res-check { grid-template-columns: auto 1fr; align-items: center; gap: .45rem; }
+#resource .res-check label { font-weight: 400; }
+#resource .res-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; }
+#resource button { cursor: pointer; }
+#resource button:disabled { opacity: .55; cursor: not-allowed; }
+#resource .res-secondary { background: #fff; color: #14594d; border: 1px solid #14594d; }
+#resource .res-danger { background: #a12626; }
+#resource button:focus-visible,
+#resource a:focus-visible,
+#resource input:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; }
+#resource .res-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+#resource .res-item { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; padding: .6rem .75rem; border: 1px solid #d7e0ea; border-radius: 6px; background: #fff; }
+#resource .res-item-info { display: grid; gap: .15rem; }
+#resource .res-meta { color: #51657a; font-size: .95rem; }
+#resource .res-pager { display: flex; gap: .8rem; align-items: center; margin-top: .8rem; }
+#resource .res-detail { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+#resource .res-detail dt { font-weight: 600; }
+#resource .res-detail dd { margin: 0; overflow-wrap: anywhere; }
+#resource .res-player { width: min(100%, 640px); max-height: 360px; background: #000; border-radius: 6px; }
+#resource .res-link { color: #14594d; font-weight: 600; }
