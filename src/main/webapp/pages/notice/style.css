@@ -1,1 +1,152 @@
-#notice {margin-top:1rem}
+#notice {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+#notice [hidden] {
+    display: none !important;
+}
+
+#notice h1 {
+    color: #173b4a;
+    margin-bottom: 10px;
+}
+
+.notice-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+#notice input:not([type="checkbox"]),
+#notice textarea {
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccd5da;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#keyword {
+    flex: 1;
+    min-width: 180px;
+}
+
+#notice button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #24685e;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#notice button:hover {
+    background: #194d45;
+}
+
+#notice button:disabled {
+    background: #aab5b5;
+    cursor: not-allowed;
+}
+
+#noticeForm {
+    padding: 22px;
+    margin-bottom: 25px;
+    background: #f3f8f7;
+    border: 1px solid #d8e5e2;
+    border-radius: 8px;
+}
+
+#noticeForm label {
+    display: block;
+    margin: 12px 0 8px;
+}
+
+#title,
+#body {
+    width: 100%;
+}
+
+#body {
+    resize: vertical;
+}
+
+#saveBtn,
+#cancelBtn {
+    margin-top: 15px;
+}
+
+.notice-card {
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #dce4e8;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.notice-card h3 {
+    color: #173b4a;
+    margin: 0 0 12px;
+}
+
+.notice-card p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.notice-card.pinned {
+    border-left: 5px solid #24685e;
+    background: #f4faf8;
+}
+
+.notice-meta {
+    color: #78858b;
+    font-size: 13px;
+}
+
+.notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+#notice .delete-btn {
+    background: #b84040;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#message {
+    color: #24685e;
+    overflow-wrap: anywhere;
+}
+
+#detailDialog {
+    width: min(600px, 85vw);
+    padding: 25px;
+    border: none;
+    border-radius: 10px;
+}
+
+#detailDialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+#detailBody {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 20px 0;
+}
