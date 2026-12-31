@@ -1,3 +1,112 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课程资源管理开发</title>
-<link rel="stylesheet" href="../../css/core.css"><link rel="stylesheet" href="./style.css">
-<main id="resource"><h1>课程资源管理开发</h1><p>尚未交付</p></main><script type="module" src="./app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程资源管理</title>
+<link rel="stylesheet" href="../../css/core.css">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<main id="resource">
+  <h1>课程资源管理</h1>
+  <p id="who" class="res-hint"></p>
+  <p id="notice" class="res-notice" role="status" aria-live="polite" hidden></p>
+
+  <section class="res-block" aria-labelledby="search-heading">
+    <h2 id="search-heading">检索资源</h2>
+    <form id="search-form" class="res-form res-inline">
+      <div class="res-field">
+        <label for="search-category">分类</label>
+        <input id="search-category" name="category" maxlength="32" autocomplete="off">
+      </div>
+      <div class="res-field">
+        <label for="search-keyword">名称关键字</label>
+        <input id="search-keyword" name="keyword" maxlength="50" autocomplete="off">
+      </div>
+      <div class="res-actions">
+        <button type="submit">检索</button>
+        <button type="button" id="search-reset" class="res-secondary">重置</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="res-block" id="upload-section" aria-labelledby="upload-heading" hidden>
+    <h2 id="upload-heading">上传资源</h2>
+    <form id="upload-form" class="res-form">
+      <div class="res-field">
+        <label for="upload-file">文件（MP4 ≤100 MiB；PDF/PPTX/DOCX ≤20 MiB）</label>
+        <input id="upload-file" name="file" type="file" required
+               accept=".mp4,.pdf,.pptx,.docx,video/mp4,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      </div>
+      <div class="res-field">
+        <label for="upload-title">标题</label>
+        <input id="upload-title" name="title" required maxlength="100" autocomplete="off">
+      </div>
+      <div class="res-field">
+        <label for="upload-category">分类</label>
+        <input id="upload-category" name="category" required maxlength="32" autocomplete="off">
+      </div>
+      <div class="res-field res-check">
+        <input id="upload-downloadable" name="downloadable" type="checkbox" checked>
+        <label for="upload-downloadable">允许学生下载</label>
+      </div>
+      <div class="res-actions">
+        <button type="submit" id="upload-submit">上传</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="res-block" aria-labelledby="list-heading">
+    <h2 id="list-heading">资源列表</h2>
+    <p id="list-state" class="res-hint" role="status" aria-live="polite"></p>
+    <ul id="list" class="res-list" aria-label="资源列表"></ul>
+    <div class="res-pager" id="pager" hidden>
+      <button type="button" id="page-prev" class="res-secondary">上一页</button>
+      <span id="page-info"></span>
+      <button type="button" id="page-next" class="res-secondary">下一页</button>
+    </div>
+  </section>
+
+  <section class="res-block" id="detail-section" aria-labelledby="detail-heading" hidden>
+    <h2 id="detail-heading">资源详情</h2>
+    <dl id="detail" class="res-detail"></dl>
+    <div class="res-actions">
+      <video id="player" class="res-player" controls preload="metadata" hidden></video>
+      <a id="download-link" class="res-link" hidden>下载文件</a>
+      <span id="download-hint" class="res-hint" hidden>教师已关闭该资源的下载</span>
+    </div>
+    <div id="teacher-actions" class="res-actions" hidden>
+      <button type="button" id="edit-toggle" class="res-secondary">编辑</button>
+      <button type="button" id="delete-btn" class="res-danger">删除</button>
+    </div>
+    <form id="edit-form" class="res-form" hidden>
+      <h3>编辑资源</h3>
+      <input type="hidden" id="edit-id">
+      <div class="res-field">
+        <label for="edit-title">标题</label>
+        <input id="edit-title" required maxlength="100" autocomplete="off">
+      </div>
+      <div class="res-field">
+        <label for="edit-category">分类</label>
+        <input id="edit-category" required maxlength="32" autocomplete="off">
+      </div>
+      <div class="res-field res-check">
+        <input id="edit-downloadable" type="checkbox">
+        <label for="edit-downloadable">允许学生下载</label>
+      </div>
+      <div class="res-field">
+        <label for="edit-file">替换文件（可选，不选则保留原文件）</label>
+        <input id="edit-file" type="file"
+               accept=".mp4,.pdf,.pptx,.docx,video/mp4,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      </div>
+      <div class="res-actions">
+        <button type="submit" id="edit-submit">保存</button>
+        <button type="button" id="edit-cancel" class="res-secondary">取消</button>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
