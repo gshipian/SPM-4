@@ -1,3 +1,65 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公告栏管理开发</title>
-<link rel="stylesheet" href="../../css/core.css"><link rel="stylesheet" href="./style.css">
-<main id="notice"><h1>公告栏管理开发</h1><p>尚未交付</p></main><script type="module" src="./app.js"></script></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>公告栏管理</title>
+    <link rel="stylesheet" href="../../css/core.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<main id="notice">
+    <h1>课程公告</h1>
+    <p>查看课程通知与最新学习安排</p>
+
+    <section class="notice-toolbar">
+        <input id="keyword" type="search"
+               placeholder="请输入公告关键词">
+        <button id="searchBtn">搜索</button>
+        <button id="publishBtn" hidden>发布公告</button>
+    </section>
+
+    <section id="noticeForm" hidden>
+        <h2 id="formTitle">发布公告</h2>
+
+        <input id="noticeId" type="hidden">
+
+        <label for="title">公告标题</label>
+        <input id="title" maxlength="100"
+               placeholder="请输入公告标题">
+
+        <label for="body">公告内容</label>
+        <textarea id="body" rows="6"
+                  placeholder="请输入公告内容"></textarea>
+
+        <label>
+            <input id="pinned" type="checkbox">
+            置顶公告
+        </label>
+
+        <button id="saveBtn">保存</button>
+        <button id="cancelBtn">取消</button>
+    </section>
+
+    <p id="message" role="status"></p>
+
+    <section id="noticeList"></section>
+
+    <section class="pagination">
+        <button id="prevBtn">上一页</button>
+        <span id="pageInfo">第 1 页</span>
+        <button id="nextBtn">下一页</button>
+    </section>
+
+    <dialog id="detailDialog">
+        <h2 id="detailTitle"></h2>
+        <p id="detailTime"></p>
+        <div id="detailBody"></div>
+        <button id="closeDetailBtn">关闭</button>
+    </dialog>
+</main>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
